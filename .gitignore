@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime and generated state
+.env
+.env.*
+!.env.example
+.pgdata/
+.cache/
+.uv-cache/
+.tmp/
+.pytest-tmp/
+pytest-cache-files-*/
+.run/
+var/
+*.log
+
+# Generated evaluation artifacts (the small summary stays)
+eval/reports/*.json
+eval/reports/stub/
+
+# Agent/tooling and editor files
+.github/modernize/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+
+docs/

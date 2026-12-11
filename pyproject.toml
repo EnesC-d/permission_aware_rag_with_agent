@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "permrag"
+version = "0.1.0"
+description = "Permission-aware RAG with hybrid retrieval and a bounded tool-calling agent."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Enes" }]
+keywords = ["rag", "pgvector", "langchain", "fastapi", "rbac"]
+dependencies = [
+    "fastapi>=0.115,<1",
+    "httpx>=0.27,<1",
+    "langchain-core>=1.0,<2",
+    "langchain-openai>=1.0,<2",
+    "numpy>=1.26",
+    "onnxruntime>=1.17,<2",
+    "pgvector>=0.3,<1",
+    "psycopg[binary]>=3.2,<4",
+    "pydantic>=2.7,<3",
+    "pydantic-settings>=2.3,<3",
+    "PyJWT>=2.8,<3",
+    "PyYAML>=6,<7",
+    "rich>=13,<16",
+    "tiktoken>=0.7,<1",
+    "tokenizers>=0.15,<1",
+    "uvicorn[standard]>=0.30,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+]
+embedded = [
+    "pgserver>=0.1.4",
+]
+
+[project.scripts]
+permrag = "permrag.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/permrag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "integration: requires a live PostgreSQL + pgvector instance",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:pgvector.*",
+]

@@ -1,0 +1,17 @@
+.venv/
+.pgdata/
+.cache/
+.uv-cache/
+.tmp/
+.pytest-tmp/
+pytest-cache-files-*/
+var/
+.git/
+.github/
+tests/
+docs/
+eval/reports/
+*.pdf
+__pycache__/
+*.pyc
+.env

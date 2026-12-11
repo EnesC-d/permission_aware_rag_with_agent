@@ -1,0 +1,48 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: permrag-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: permrag
+    ports:
+      - "55432:5432"
+    volumes:
+      - permrag_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d permrag"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: permrag-api
+    environment:
+      PERMRAG_DB_MODE: external
+      PERMRAG_DATABASE_URL: postgresql://postgres:postgres@db:5432/permrag
+      PERMRAG_LLM_PROVIDER: ${PERMRAG_LLM_PROVIDER:-langchain}
+      PERMRAG_JWT_SECRET: "${PERMRAG_JWT_SECRET:-dev-only-change-me-please-32-bytes!}"
+      PERMRAG_JWT_ISSUER: ${PERMRAG_JWT_ISSUER:-permrag-dev}
+      PERMRAG_JWT_AUDIENCE: ${PERMRAG_JWT_AUDIENCE:-permrag}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)\"",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+volumes:
+  permrag_pgdata:
